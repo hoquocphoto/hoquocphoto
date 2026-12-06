@@ -227,7 +227,8 @@ function start() {
     if (cam.aspect > 1.5) {
       body.position.set(-5, .05, 0);
       buildRibbon(-3.6, 5.6, (x) => -1.6 + 4.8 * smooth(-2.5, 3.5, x), -.15, 1.7, 2.4);
-      cam.position.set(0, .15, 12.1); cx = 0;
+      // pull back until the whole camera body (lens included) fits, with a margin; the strip may run off the right edge
+      cam.position.set(0, .15, Math.max(12.1, 8.6 / (Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.aspect))); cx = 0;
     } else {
       body.position.set(0, 2, -.6);
       buildRibbon(-9, 9, (x) => .9 + .25 * Math.sin(x * .7), -2.35, 0, .01);

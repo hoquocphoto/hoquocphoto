@@ -12,7 +12,7 @@
 <div class="n-home" id="top" data-nzone>
   <section class="n-wrap n-hero">
     <div class="n-hero__copy">
-      <div class="n-hero__meta n-mono"><span>Season 26</span><span>Late spring → summer</span><span>Now booking</span></div>
+      <div class="n-hero__meta n-mono">@@META@@</div>
       <h1>Sydney,<br><b>in season.</b></h1>
       <p class="n-hero__lede">Portraits, graduations and couples around the harbour. Pick a concept below and I'll find the right light for it.</p>
       <div class="n-hero__acts"><a class="n-btn" href="#trending">See what's trending</a><a class="n-link n-mono" href="https://ig.me/m/hoquocphoto" target="_blank" rel="noopener">DM on Instagram ↗</a></div>
@@ -30,13 +30,11 @@
 
   <div class="n-now n-mono" aria-label="Open for booking">
     <div class="n-now__row">
-      <span>Last weeks of jacaranda</span><span>December graduations now booking</span><span>Ferry days on the harbour</span><span>Golden hour at the sails</span>
-      <span aria-hidden="true">Last weeks of jacaranda</span><span aria-hidden="true">December graduations now booking</span><span aria-hidden="true">Ferry days on the harbour</span><span aria-hidden="true">Golden hour at the sails</span>
-    </div>
+      @@TICKER@@</div>
   </div>
 
   <section class="n-wrap n-sec" id="trending">
-    <div class="n-head"><span class="n-mono"><svg viewBox="0 0 22 22" aria-hidden="true"><g class="n-sym" fill="none" stroke="#2f4fd0"><circle cx="11" cy="11" r="9" stroke-dasharray="2 2.5"/><path d="M11 2v4M11 16v4M2 11h4M16 11h4"/></g><circle cx="11" cy="11" r="2.5" fill="#2f4fd0"/></svg>01 — Trending now</span><h2>Trending <b>now</b></h2><p>Four shoots everyone is asking for this season. Move your mouse over the drawings: they move with you.</p></div>
+    <div class="n-head"><span class="n-mono"><svg viewBox="0 0 22 22" aria-hidden="true"><g class="n-sym" fill="none" stroke="#2f4fd0"><circle cx="11" cy="11" r="9" stroke-dasharray="2 2.5"/><path d="M11 2v4M11 16v4M2 11h4M16 11h4"/></g><circle cx="11" cy="11" r="2.5" fill="#2f4fd0"/></svg>01 — Trending now</span><h2>Trending <b>now</b></h2><p>Four shoots everyone is asking for this season. <span data-touch="Tap or drag over the drawings: they react to you.">Move your mouse over the drawings: they move with you.</span></p></div>
     <div class="n-trend">
 @@ROWS@@
     </div>
@@ -77,15 +75,33 @@
   <div style="height:clamp(60px,8vw,120px)"></div>
 </div>
 <!--BOOK-->
+@@REVIEWS@@
 <section class="n-book" id="book" data-nzone>
   <div class="n-wrap">
-    <div class="n-head"><span class="n-mono"><svg viewBox="0 0 22 22" aria-hidden="true"><g class="n-sym" fill="none" stroke="#2f4fd0"><rect x="4" y="3" width="14" height="16" rx="1"/><path d="M7 8h8M7 12h8M7 16h5"/></g></svg>05 — Pricelist</span><h2>Prices <b>&amp; booking</b></h2><p>Every shoot is a little different. Send your date and idea and I'll come back with a quote.</p></div>
+    <div class="n-head"><span class="n-mono"><svg viewBox="0 0 22 22" aria-hidden="true"><g class="n-sym" fill="none" stroke="#2f4fd0"><rect x="4" y="3" width="14" height="16" rx="1"/><path d="M7 8h8M7 12h8M7 16h5"/></g></svg>06 — Pricelist</span><h2>Prices <b>&amp; booking</b></h2><p>Every shoot is a little different. Send your date and idea and I'll confirm the price before anything is booked.</p></div>
+    <div class="n-price"><b class="n-price__v">@@PRICE@@</b><span>@@PRICENOTE@@</span></div>
     <div class="n-bookgrid">
+      <div class="n-bookleft">
       <ol class="n-steps">
         <li><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="#1f2326" stroke-width=".8"/><circle cx="15" cy="15" r="3" fill="#2f4fd0"/></svg><div><b>Send a message</b><span>The concept, the date you have in mind and how many people.</span></div></li>
         <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 26A22 22 0 0 1 26 4V26Z" fill="none" stroke="#1f2326" stroke-width=".8"/><circle cx="26" cy="4" r="3" fill="#2f4fd0"/></svg><div><b>Pick the place and light</b><span>We choose a spot and a time, usually the hour before sunset.</span></div></li>
         <li><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M4 26A11 22 0 0 1 26 4A11 22 0 0 1 4 26Z" fill="none" stroke="#1f2326" stroke-width=".8"/><rect x="12" y="12" width="6" height="6" fill="#2f4fd0"/></svg><div><b>Shoot, then your gallery</b><span>Relax on the day. Edited photos arrive in an online gallery.</span></div></li>
       </ol>
+      <form class="n-enq" data-phone="@@PHONE@@" data-mail="@@MAIL@@" aria-labelledby="enq-t">
+        <p class="n-mono n-enq__k" id="enq-t">Quick enquiry</p>
+        <div class="n-enq__grid">
+          <label>Shoot<select name="kind"><option value="">Choose…</option><option>Graduation</option><option>Portraits</option><option>Couple / pre-wedding</option><option>Wedding</option><option>Event</option><option>Something else</option></select></label>
+          <label>Date<input name="date" type="date"></label>
+          <label>People<input name="people" type="number" min="1" max="200" inputmode="numeric" placeholder="1"></label>
+          <label>Your name<input name="name" type="text" autocomplete="given-name" maxlength="60"></label>
+          <label class="w">Place or idea<input name="place" type="text" maxlength="160" placeholder="USYD Quad at sunset, the ferry, anywhere you like"></label>
+        </div>
+        <div class="n-enq__send"><span class="n-mono">Send it by</span>
+          <button type="button" data-via="ig">Instagram</button><button type="button" data-via="sms">Text</button>@@MAILBTN@@
+        </div>
+        <p class="n-enq__note n-mono" role="status">Nothing is saved here: the message opens in your own app, ready to send.</p>
+      </form>
+      </div>
       <aside class="n-liko" aria-labelledby="liko-t">
         <div class="n-liko__badge" aria-hidden="true">
           <svg viewBox="0 0 170 170">
@@ -102,9 +118,9 @@
           </svg>
         </div>
         <div>
-          <p class="n-liko__k">Need it fast?</p>
+          <p class="n-liko__k">Date in the next few days?</p>
           <h3 id="liko-t">Message my team at <span class="w">Liko</span><span style="font-weight:600">.film</span></h3>
-          <p>If your date is close, inbox our team at Likofilm.syd on Instagram. They reply quickest, can talk you through the options and lock in your booking.</p>
+          <p>Liko.film is the studio team I shoot with. For last-minute dates they reply fastest, can check who is free and lock the booking in. For anything else, the enquiry form works best.</p>
           <a class="n-liko__btn" href="https://www.instagram.com/likofilm.syd/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Message @likofilm.syd ↗</a>
         </div>
       </aside>

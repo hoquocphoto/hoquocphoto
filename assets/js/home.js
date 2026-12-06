@@ -115,6 +115,45 @@
     return s;
   }
 
+
+  /* graduation: three grads on the lawn, caps going up, bunting and confetti */
+  function gradScene(k) {
+    var s = '<defs>' + rg(k + 'sun', ['#f1d07a'], ['#e8c063', 0]) + lg(k + 'g', ['#86996a', .85], ['#86996a', 0]) + lg(k + 'gown', ['#27353d'], ['#141d22']) + lg(k + 'hall', ['#e9dccb'], ['#d6c3aa']) + '</defs>';
+    s += '<g data-d="3"><circle class="n-pulse" cx="402" cy="128" r="56" fill="url(#' + k + 'sun)"/></g>';
+    // the hall: a modern block with a tall glass window and a banner
+    s += '<g data-d="6"><rect x="150" y="150" width="300" height="194" fill="url(#' + k + 'hall)"/>';
+    for (var x = 166; x < 440; x += 34) s += '<rect x="' + x + '" y="170" width="20" height="56" fill="#c9d6de" opacity=".75"/><rect class="n-twk" style="--del:' + ((x % 7) * .4).toFixed(1) + 's" x="' + (x + 4) + '" y="176" width="5" height="12" fill="#fff" opacity=".7"/>';
+    s += '<rect x="150" y="142" width="300" height="10" fill="#bfa98b"/>';
+    s += '<g class="n-sway" style="--del:.4s"><path d="M262 160h76v62l-38-11-38 11Z" fill="#2f4fd0"/><text x="300" y="181" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1.6" fill="#fff">CLASS OF</text><text x="300" y="200" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="17" fill="#fff">2026</text></g></g>';
+    // bunting
+    var bun = '<g data-d="8"><path d="M110 108Q300 160 490 108" fill="none" stroke="#6b5a48" stroke-width=".8"/>';
+    var cols = ['#c0392b', '#d8b46a', '#2f4fd0', '#7d905f'];
+    for (var i = 0; i < 11; i++) { var t = (i + .5) / 11, bx = 110 + 380 * t, by = 108 + 52 * 4 * t * (1 - t) * .5 * 2 * .5 * 2 * .5; by = 108 + 26 * (4 * t * (1 - t)) * 1; bun += '<g class="n-sway" style="--del:' + (i * .23).toFixed(2) + 's"><path d="M' + (bx - 8) + ' ' + by + 'h16l-8 16Z" fill="' + cols[i % 4] + '"/></g>'; }
+    s += bun + '</g>';
+    s += '<rect x="110" y="330" width="380" height="54" fill="url(#' + k + 'g)"/>';
+    // three graduates seen from behind, arms up in turn
+    function grad(x, del, cap, sash) {
+      var g = '<g transform="translate(' + x + ' 0)">';
+      g += '<g class="n-cheer n-cheer--l" style="--del:' + del + 's"><path d="M-14 290L-30 252" stroke="#1b262c" stroke-width="9" stroke-linecap="round"/><circle cx="-31" cy="249" r="5" fill="#e8c9a6"/></g>';
+      g += '<g class="n-cheer n-cheer--r" style="--del:' + (del + .35) + 's"><path d="M14 290L30 252" stroke="#1b262c" stroke-width="9" stroke-linecap="round"/><circle cx="31" cy="249" r="5" fill="#e8c9a6"/></g>';
+      g += '<path d="M-24 344L-17 284Q0 272 17 284L24 344Z" fill="url(#' + k + 'gown)"/>';
+      g += '<path d="M-12 282Q0 300 12 282L8 312Q0 318-8 312Z" fill="' + sash + '"/>';
+      g += '<circle cx="0" cy="268" r="11" fill="#3a2a22"/>';
+      if (cap) g += '<polygon points="-15,259 0,253 15,259 0,265" fill="#141d22"/><path d="M0 259L11 263V272" stroke="#d8b46a" stroke-width="1.2" fill="none"/>';
+      return g + '</g>';
+    }
+    s += '<g data-d="12">' + grad(232, 0, false, '#d8b46a') + grad(300, .5, false, '#c0392b') + grad(368, 1, true, '#2f4fd0') + '</g>';
+    // caps in the air
+    function cap(x, y, dx, del) {
+      return '<g class="n-capfly" style="--dx:' + dx + 'px;--del:' + del + 's"><polygon points="' + (x - 17) + ',' + y + ' ' + x + ',' + (y - 7) + ' ' + (x + 17) + ',' + y + ' ' + x + ',' + (y + 7) + '" fill="#141d22"/><rect x="' + (x - 9) + '" y="' + (y + 3) + '" width="18" height="7" fill="#141d22"/><path d="M' + x + ' ' + y + 'L' + (x + 12) + ' ' + (y + 4) + 'V' + (y + 14) + '" stroke="#d8b46a" stroke-width="1.3" fill="none"/></g>';
+    }
+    s += '<g data-d="16">' + cap(232, 250, -18, 0) + cap(300, 250, 10, 1.1) + cap(368, 246, 22, 2.2);
+    var conf = function (x, y, c, d, del, extra) { return '<rect class="n-fall' + (extra ? ' n-more' : '') + '" style="--del:' + del + 's;--dur:' + d + 's;--dx:' + ((x % 3) * 8 - 8) + 'px" x="' + x + '" y="' + y + '" width="6" height="3" fill="' + c + '"/>'; };
+    s += conf(180, 90, '#d8b46a', 5, 0) + conf(400, 80, '#2f4fd0', 6, 1.4) + conf(450, 110, '#c0392b', 5.5, 2.6) + conf(230, 70, '#7d905f', 6.5, 3.4) + conf(340, 60, '#d8b46a', 5, 4.1);
+    s += '<g class="n-more">' + conf(150, 60, '#d8b46a', 3.2, 0, 1) + conf(210, 50, '#c0392b', 3.6, .6, 1) + conf(420, 50, '#2f4fd0', 3.4, .3, 1) + conf(470, 70, '#d8b46a', 3, 1, 1) + conf(270, 40, '#7d905f', 3.8, 1.4, 1) + conf(330, 44, '#c0392b', 3.2, 1.8, 1) + '</g></g>';
+    return s;
+  }
+
   function ferryScene(k) {
     var s = '<defs>' + rg(k + 'sun', ['#f1d07a'], ['#e8c063', 0]) + lg(k + 'city', ['#aab8c2'], ['#aab8c2', 0]) + lg(k + 'w', ['#6f93ab', .9], ['#6f93ab', 0]) + ferryDefs(k) + '</defs>';
     s += '<g data-d="3"><circle class="n-pulse" cx="210" cy="150" r="74" fill="url(#' + k + 'sun)"/></g>';
@@ -165,6 +204,7 @@
 
   var ART = {
     hero: { f: bridgeScene, bg: '#f2ede4', p: { line: '#4d5648', sw: ['#3c4639', '#cdb898', '#c7d7e2', '#7e9aac'], cy: 250, cr: 200 } },
+    grad: { f: gradScene, bg: '#f2eee6', p: { line: '#5d5a52', sw: ['#141d22', '#2f4fd0', '#d8b46a', '#c0392b'], cx: 300, cy: 240 } },
     usyd: { f: usydScene, bg: '#f3ece1', p: { line: '#6b5a48', sw: ['#1f2c33', '#c79d6d', '#e6c7a1', '#7d905f'] } },
     opera: { f: operaScene, bg: '#f4eee5', p: { line: '#6f6156', sw: ['#9db6c6', '#eea267', '#f4e9d9', '#7f9aab'], cx: 330 } },
     ferry: { f: ferryScene, bg: '#f1eee5', p: { line: '#3d5a4b', sw: ['#2f5c46', '#f4e8c6', '#d8b45a', '#6f93ab'] } },
@@ -183,6 +223,11 @@
   });
 
   /* mouse parallax: each layer drifts by its own depth */
+  if (window.gsap) gsap.config({ nullTargetWarn: false });
+  /* lite mode: data saver on, or a low-memory device. Drawings hold still until touched, and the 3D cameras stay as photos */
+  var nc = navigator.connection || {};
+  var lite = !!(nc.saveData || /(^|-)2g$/.test(nc.effectiveType || '') || (navigator.deviceMemory && navigator.deviceMemory <= 2));
+  if (lite) document.documentElement.classList.add('n-lite');   // the old hero's targets are gone on this page
   var fine = matchMedia('(pointer: fine)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (fine && !still) document.querySelectorAll('.n-art').forEach(function (el) {
     var layers = [].slice.call(el.querySelectorAll('[data-d]')), tx = 0, ty = 0, x = 0, y = 0, raf = 0;
@@ -220,11 +265,66 @@
   /* photos and frames open their album, exactly like the album cards in the portfolio */
   document.querySelectorAll('[data-open]').forEach(function (el) {
     el.style.cursor = 'pointer';
-    el.addEventListener('click', function (e) {
+    var open = function (e) {
       var card = document.querySelector('.album[data-album="' + el.dataset.open + '"]');
       if (card) { e.preventDefault(); card.click(); }
-    });
+    };
+    el.addEventListener('click', open);
+    if (el.tagName !== 'A') {   // the polaroids: reachable and openable from the keyboard too
+      el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button');
+      var im = el.querySelector('img'); el.setAttribute('aria-label', 'Open the album: ' + ((el.querySelector('figcaption') || {}).textContent || (im && im.alt) || 'photos'));
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') open(e); });
+    }
   });
+
+  /* touch screens: say "tap", not "move your mouse" */
+  if (!fine) document.querySelectorAll('[data-touch]').forEach(function (el) { el.textContent = el.dataset.touch; });
+
+  /* drawings and tickers stop animating while they are off screen (saves battery on phones) */
+  if ('IntersectionObserver' in window) {
+    var offIo = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('n-off', !e.isIntersecting); }); }, { rootMargin: '120px 0px' });
+    document.querySelectorAll('.n-art, .n-now, .n-strip, .n-liko, .n-places, .n-recentwrap, .n-index, .tx').forEach(function (el) { offIo.observe(el); });
+  }
+
+  /* the 3D cameras (and three.js behind them) load only when someone scrolls near them */
+  [['.feature--film', './filmcam3d.js?v=20261206'], ['.set--ivory .feature', './polcam3d.js?v=20261206']].forEach(function (c) {
+    var el = document.querySelector(c[0]); if (!el) return;
+    var base = (document.currentScript && document.currentScript.src) || (document.querySelector('script[src*="assets/js/home.js"]') || {}).src || location.href;
+    var url = new URL(c[1], base).href;
+    if (lite) { el.classList.add('feature--static'); return; }
+    var load = function () { import(url).catch(function () { el.classList.add('feature--static'); }); };
+    if (!('IntersectionObserver' in window)) return load();
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: '1400px 0px' });
+    io.observe(el);
+  });
+
+  /* booking enquiry: builds the message, then sends it by text, Instagram or email. Nothing is stored or sent to a server. */
+  var enq = document.querySelector('.n-enq');
+  if (enq) {
+    var msg = function () {
+      var f = enq.elements, lines = ['Hi Ho Quoc! I would like to book a shoot.'];
+      if (f.kind.value) lines.push('Shoot: ' + f.kind.value);
+      if (f.date.value) lines.push('Date: ' + f.date.value);
+      if (f.people.value) lines.push('People: ' + f.people.value);
+      if (f.place.value) lines.push('Place or idea: ' + f.place.value);
+      if (f.name.value) lines.push('Name: ' + f.name.value);
+      return lines.join('\n');
+    };
+    var note = enq.querySelector('.n-enq__note');
+    enq.addEventListener('submit', function (e) { e.preventDefault(); });
+    enq.querySelectorAll('[data-via]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var text = msg(), via = b.dataset.via;
+        if (via === 'sms') location.href = 'sms:' + enq.dataset.phone + (/iP(hone|ad|od)/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(text);
+        else if (via === 'mail') location.href = 'mailto:' + enq.dataset.mail + '?subject=' + encodeURIComponent('Photoshoot enquiry') + '&body=' + encodeURIComponent(text);
+        else {
+          var done = function () { note.textContent = 'Message copied. Paste it into the Instagram chat that just opened.'; };
+          (navigator.clipboard ? navigator.clipboard.writeText(text).then(done, function () { note.textContent = text; }) : (note.textContent = text));
+          window.open('https://ig.me/m/hoquocphoto', '_blank', 'noopener');
+        }
+      });
+    });
+  }
 
 
   /* ---------- every jump plays a chapter card (title + flying motifs) instead of the black shutter ---------- */
@@ -253,11 +353,12 @@
   var DOG = '<div class="n-dog" aria-hidden="true"><div class="n-dog__walk"><svg viewBox="0 0 230 180" overflow="visible"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse class="n-dog__shadow" cx="105" cy="170" rx="62" ry="6" fill="#1f2326" opacity=".12" stroke="none"/><g class="n-dog__body"><path class="n-dog__tail" d="M44 112c-14-4-20-14-18-24" stroke="#3b2a1c" stroke-width="3" fill="none"/><g class="n-dog__leg n-dog__leg--b2"><path d="M62 128v32c0 5 12 5 12 0v-30" fill="#e8c38a" stroke="#3b2a1c" stroke-width="2.6"/></g><g class="n-dog__leg n-dog__leg--f2"><path d="M118 128v32c0 5 12 5 12 0v-30" fill="#e8c38a" stroke="#3b2a1c" stroke-width="2.6"/></g><path d="M50 104c0-26 30-38 62-36 30 2 40 18 38 40-2 22-20 30-50 30s-50-8-50-34Z" fill="#e8c38a" stroke="#3b2a1c" stroke-width="2.6"/><path d="M52 98c10-22 40-30 66-28 18 2 28 10 32 22l-6 34c-30 10-66 10-90-2Z" fill="#8a5a34" stroke="#3b2a1c" stroke-width="2.6"/><path d="M66 82l14 50M100 72v62" stroke="#6b4428" stroke-width="2"/><circle cx="108" cy="96" r="2.4" fill="#3b2a1c" stroke="none"/><circle cx="108" cy="112" r="2.4" fill="#3b2a1c" stroke="none"/><path d="M60 88c14-14 50-20 80-10l-4 14c-26-8-56-4-72 8Z" fill="#a46e3f" stroke="#3b2a1c" stroke-width="2.2"/><g class="n-dog__leg n-dog__leg--b1"><path d="M70 130v32c0 5 13 5 13 0v-30" fill="#efcf9b" stroke="#3b2a1c" stroke-width="2.6"/></g><g class="n-dog__leg n-dog__leg--f1"><path d="M126 130v32c0 5 13 5 13 0v-30" fill="#efcf9b" stroke="#3b2a1c" stroke-width="2.6"/></g><g class="n-dog__arm"><path d="M134 96c14 6 26 14 34 26" stroke="#3b2a1c" stroke-width="13"/><path d="M134 96c14 6 26 14 34 26" stroke="#8a5a34" stroke-width="8"/><circle cx="170" cy="124" r="6" fill="#efcf9b" stroke="#3b2a1c" stroke-width="2.4"/><path d="M174 128l14 14" stroke="#3b2a1c" stroke-width="6"/><circle cx="198" cy="152" r="15" fill="#dff0f6" fill-opacity=".55" stroke="#3b2a1c" stroke-width="3.4"/><path class="n-dog__glint" d="M190 146a9 9 0 0 1 8-5" stroke="#fff" stroke-width="2.6"/></g><g class="n-dog__head"><path d="M118 60c-4-28 14-46 40-46s44 18 40 46c-3 22-20 32-40 32s-37-10-40-32Z" fill="#efcf9b" stroke="#3b2a1c" stroke-width="2.6"/><path class="n-dog__ear" d="M128 34c-14 2-20 18-16 34 3 10 12 10 16 2" fill="#e0b578" stroke="#3b2a1c" stroke-width="2.6"/><g class="n-dog__eyes"><circle cx="150" cy="50" r="3.4" fill="#2a1d12" stroke="none"/><circle cx="178" cy="49" r="3.4" fill="#2a1d12" stroke="none"/><circle cx="151" cy="48.6" r="1" fill="#fff" stroke="none"/><circle cx="179" cy="47.6" r="1" fill="#fff" stroke="none"/></g><path d="M146 42c3-2 6-2 8 0M174 41c3-2 6-2 8 0" stroke="#3b2a1c" stroke-width="1.6"/><ellipse cx="166" cy="62" rx="6" ry="4.4" fill="#2a1d12" stroke="none"/><ellipse class="n-dog__mouth" cx="166" cy="74" rx="4" ry="5" fill="#5a2a22" stroke="#3b2a1c" stroke-width="1.8"/><path d="M120 30c6-22 70-26 78 0l6 4c-30-6-60-6-92 2Z" fill="#a46e3f" stroke="#3b2a1c" stroke-width="2.4"/><path d="M122 32c4-18 64-22 74-2" fill="#a46e3f" stroke="#3b2a1c" stroke-width="2.4"/><path d="M140 14v18M160 10v20M180 14v16M128 24h66" stroke="#7c4f2a" stroke-width="1.4"/><path d="M196 30c10 0 16 4 14 8l-14-2Z" fill="#8a5a34" stroke="#3b2a1c" stroke-width="2.2"/><circle cx="158" cy="10" r="3" fill="#7c4f2a" stroke="#3b2a1c" stroke-width="1.6"/></g></g><g class="n-dog__q"><text x="206" y="36" font-family="Archivo, sans-serif" font-weight="700" font-size="22" fill="#c0392b">?</text></g></g></svg></div><div class="n-dog__prints"><i></i><i></i><i></i><i></i><i></i></div></div>';
   var CARDS = {
     '#top': { n: 'HQ', t: 'Ho Quoc', s: 'Photography · Sydney', bg: '#f1ece3', fx: fx('toss', [[use('fx-print'), 40, 30], [use('fx-print2'), 40, 30], [use('fx-strip'), 110, 40]], 14) },
-    '#trending': { n: '01', t: 'Trending', s: 'Jacaranda season · now', bg: '#ece6f2', fx: fx('drift', [[PET('#9a86c8'), 26, 18], [PET('#b6a5da'), 22, 16], [PET('#7f6bb3'), 24, 14], [use('fx-bloom'), 44, 24]], 26) },
+    '#trending': { n: '01', t: 'Trending', s: ((document.getElementById('trending') || {}).dataset || {}).txSub || 'Concepts open now', bg: '#e6eaf3', fx: fx('toss', [[use('fx-cap'), 64, 30], [use('fx-diploma'), 70, 24], [use('fx-sash'), 60, 26]], 18) },
     '#places': { n: '02', t: 'Places', s: 'Where we can shoot', bg: '#e3ebef', x: DOG, fx: fx('toss', [[PIN, 34, 26], [PIN2, 30, 22], [GULL, 44, 24]], 18) },
     '#recent': { n: '03', t: 'Recent', s: 'Fresh off the card', bg: '#efe7da', fx: fx('burst', [[use('fx-print'), 54, 30], [use('fx-strip'), 130, 40], [use('fx-print2'), 54, 30], [use('fx-canister'), 44, 16]], 14) },
     '#work': { n: '04', t: 'Portfolio', s: 'Every shoot, every chapter', bg: '#e9e2d5', fx: fx('burst', [[use('fx-cap'), 70, 30], [use('fx-instax'), 70, 20], [use('fx-rings'), 70, 20], [use('fx-print'), 54, 24], [use('fx-heart'), 40, 20]], 16) },
-    '#book': { n: '05', t: 'Pricelist', s: 'Prices & booking', bg: '#efe2dc', fx: fx('drift', [[TAG, 60, 20], [use('fx-heart'), 34, 20], [use('fx-print'), 44, 20], [use('fx-rose'), 40, 20]], 20) }
+    '#reviews': { n: '05', t: 'Kind words', s: 'From the people in the photos', bg: '#efe7da', fx: fx('drift', [[use('fx-heart'), 30, 20], [use('fx-print'), 44, 20], [use('fx-instax'), 50, 20]], 18) },
+    '#book': { n: '06', t: 'Pricelist', s: 'Prices & booking', bg: '#efe2dc', fx: fx('drift', [[TAG, 60, 20], [use('fx-heart'), 34, 20], [use('fx-print'), 44, 20], [use('fx-rose'), 40, 20]], 20) }
   };
   function cardFor(href) {
     var el = href && document.querySelector(href); if (!el) return null;
@@ -273,6 +374,7 @@
     if (!c) return null;
     return { html: '<i class="tx__wash"></i>' + c.fx + '<div class="tx__label"><span>' + c.n + '</span><b>' + c.t + '</b><small>' + c.s + '</small>' + (c.x || '') + '</div>', to: c.bg, cls: '' };
   }
+  var jumps = 0;
   function chapter(mid) {
     var c = cardFor(lastHref);
     if (!c || still) { mid && mid(); return; }
@@ -283,9 +385,11 @@
     o.innerHTML = '<div class="tx__stick" style="--from:' + c.to + '">' + c.html + '</div>';
     document.body.appendChild(o);
     requestAnimationFrame(function () { requestAnimationFrame(function () { o.classList.add('is-in'); }); });
-    setTimeout(function () { mid && mid(); }, 680);
-    setTimeout(function () { o.classList.add('is-out'); }, 1700);
-    setTimeout(function () { o.remove(); }, 2300);
+    var quick = jumps++ > 0;   // the full card once; after that a shorter one, so moving around stays quick
+    if (quick) o.classList.add('is-quick');
+    setTimeout(function () { mid && mid(); }, quick ? 430 : 680);
+    setTimeout(function () { o.classList.add('is-out'); }, quick ? 1000 : 1700);
+    setTimeout(function () { o.remove(); }, quick ? 1500 : 2300);
   }
   if (window.NB) window.NB.shutter = chapter;
   // without the portfolio's scroll library, jumps still get the card
@@ -300,7 +404,7 @@
   /* floating quick buttons: next chapter + book now */
   (function () {
     var nx = document.querySelector('.n-fab__next'), bk = document.querySelector('.n-fab__book'); if (!nx) return;
-    var SEQ = [['#top', 'Top'], ['#trending', 'Trending'], ['#places', 'Places'], ['#recent', 'Recent'], ['#work', 'Portfolio'], ['#graduation', 'Graduation'], ['#portraits', 'Portraits'], ['#weddings', 'Weddings'], ['#events', 'Events'], ['#book', 'Prices & booking']]
+    var SEQ = [['#top', 'Top'], ['#trending', 'Trending'], ['#places', 'Places'], ['#recent', 'Recent'], ['#work', 'Portfolio'], ['#graduation', 'Graduation'], ['#portraits', 'Portraits'], ['#weddings', 'Weddings'], ['#events', 'Events'], ['#reviews', 'Kind words'], ['#book', 'Prices & booking']]
       .map(function (s) { return [document.querySelector(s[0]), s[0], s[1]]; }).filter(function (s) { return s[0]; });
     var lab = nx.querySelector('b'), book = document.querySelector('#book');
     function upd() {

@@ -1,0 +1,112 @@
+{
+ "_note": "Everything on the homepage that changes with the season lives here. Edit this file, push, and the site rebuilds.",
+ "hero_meta": [
+  "Summer 26/27",
+  "Graduation season",
+  "Now booking"
+ ],
+ "ticker": [
+  "December graduations now booking",
+  "UNSW · USYD · UTS · MQ · UOW",
+  "Caps off at the Quad",
+  "Ferry days on the harbour",
+  "Golden hour at the sails"
+ ],
+ "trending_card": "Graduation season · now",
+ "trending": [
+  {
+   "art": "grad",
+   "album": "grad-unsw-1",
+   "alt": "Graduate holding flowers beside the UNSW Sydney 2026 sign",
+   "title": "Graduation season",
+   "where": "UNSW · USYD · UTS · MQ · UOW",
+   "text": "December ceremony days book out first. Gown, cap, flowers and the people who got you there, on the campus you earned it on.",
+   "status": "Trending now",
+   "hot": true,
+   "when": "Dec",
+   "caption": "UNSW, class of 26",
+   "tilt": "-2.2deg"
+  },
+  {
+   "art": "usyd",
+   "album": "grad-usyd-1",
+   "alt": "Graduate in front of the sandstone Quadrangle, University of Sydney",
+   "title": "Caps off at the Quad",
+   "where": "The University of Sydney",
+   "text": "Sandstone arches, the clock tower and a cap in the air. Early morning before the ceremony crowds, or golden hour after.",
+   "status": "Now booking",
+   "hot": false,
+   "when": "Dec · May",
+   "caption": "The Quad, USYD",
+   "tilt": "1.6deg"
+  },
+  {
+   "art": "ferry",
+   "album": "p-milsons-point",
+   "alt": "Woman on a Sydney ferry with the skyline and the wake behind",
+   "title": "A ferry day",
+   "where": "Circular Quay → Milsons Point",
+   "text": "Wind, wake and the skyline from the back deck. Shot on digital, or on one roll of film. Tap the ferry in the drawing.",
+   "status": "Summer",
+   "soft": true,
+   "when": "Dec–Feb",
+   "caption": "On the ferry",
+   "tilt": "-1.4deg"
+  },
+  {
+   "art": "opera",
+   "album": "p-opera-golden",
+   "alt": "Woman on the Opera House steps at golden hour",
+   "title": "Golden hour at the sails",
+   "where": "Sydney Opera House",
+   "text": "The last forty minutes before sunset, when the steps turn warm and the harbour turns to light.",
+   "status": "Every clear evening",
+   "soft": true,
+   "when": "All summer",
+   "caption": "The sails at sunset",
+   "tilt": "2deg"
+  }
+ ],
+ "map_badges": [
+  {
+   "spot": "circularquay",
+   "label": "BUSY",
+   "color": "#1f2326",
+   "w": 46,
+   "dx": -30,
+   "dy": -22
+  },
+  {
+   "spot": "opera",
+   "label": "BUSY",
+   "color": "#1f2326",
+   "w": 46,
+   "dx": -34,
+   "dy": -18
+  },
+  {
+   "spot": "mrsmac",
+   "label": "ALWAYS BUSY",
+   "color": "#1f2326",
+   "w": 96,
+   "dx": 0,
+   "dy": 30
+  },
+  {
+   "spot": "qvb",
+   "label": "ALWAYS BUSY",
+   "color": "#1f2326",
+   "w": 96,
+   "dx": 0,
+   "dy": -30
+  },
+  {
+   "spot": "usyd",
+   "label": "TRENDING · GRADUATION",
+   "color": "#c0392b",
+   "w": 158,
+   "dx": 62,
+   "dy": 24
+  }
+ ]
+}

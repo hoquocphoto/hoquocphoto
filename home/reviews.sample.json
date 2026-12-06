@@ -1,0 +1,21 @@
+[
+ {
+  "sample": true,
+  "quote": "Sample review. Paste a client's own words here: what the day felt like, how the photos turned out, anything they said in their message to you.",
+  "name": "Client name",
+  "shoot": "Graduation · UNSW",
+  "album": "grad-unsw-1"
+ },
+ {
+  "sample": true,
+  "quote": "Sample review. A shorter one works too, one or two lines.",
+  "name": "Client name",
+  "shoot": "Couple · Kirribilli"
+ },
+ {
+  "sample": true,
+  "quote": "Sample review. Keep each one real and in the client's words.",
+  "name": "Client name",
+  "shoot": "Portraits · Opera House"
+ }
+]
